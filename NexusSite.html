@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NEXUS | BEAM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    html, body {
+      height: 100%;
+      min-height: 100vh;
+    }
+    body {
+      background: #111;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      box-sizing: border-box;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden; /* para o canvas */
+    }
+
+    /* Canvas de partículas no fundo */
+    #particles {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1; /* fica acima das partículas */
+    }
+    h1 {
+      font-size: 2.1rem;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+      margin-bottom: 26px;
+      white-space: nowrap;
+    }
+    .btn {
+      background: #fff;
+      color: #111;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 0;
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 23px;
+      width: 100%;
+      cursor: pointer;
+      /* tirado o hover amarelo */
+      transition: none;
+      margin-top: 0.5em;
+    }
+    .btn:hover,
+    .btn:focus {
+      background: #fff;
+      color: #111;
+    }
+    .panel {
+      background: #181818;
+      border-radius: 22px;
+      padding: 23px 10px 19px 10px;
+      box-shadow: 0 2px 10px #0006;
+      margin: 0 auto 24px auto;
+      max-width: 340px;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    .panel-title {
+      font-size: 1.16rem;
+      font-weight: bold;
+      margin-bottom: 11px;
+      letter-spacing: 0.04em;
+    }
+    .support-list {
+      margin-bottom: 16px;
+    }
+    .support-list p {
+      margin: 6px 0;
+      font-size: 0.96rem;
+      letter-spacing: 0.02em;
+    }
+    .panel-btns {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+    .panel-btn {
+      background: #fff;
+      color: #181818;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.06rem;
+      font-weight: bold;
+      padding: 11px 0;
+      flex: 1 1 0%;
+      box-shadow: 0 1px 4px #0002;
+      cursor: pointer;
+      transition: none; /* sem mudança de cor */
+    }
+    .panel-btn:hover,
+    .panel-btn:focus {
+      background: #fff;
+      color: #181818;
+    }
+    .bypass-btn-wrapper {
+      margin-bottom: 14px;
+      margin-top: 0;
+    }
+    .bypass-btn {
+      width: 100%;
+      background: #fff;
+      color: #181818;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.06rem;
+      font-weight: bold;
+      padding: 11px 0;
+      box-shadow: 0 1px 4px #0002;
+      cursor: pointer;
+      transition: none;
+    }
+    .bypass-btn:hover,
+    .bypass-btn:focus {
+      background: #fff;
+      color: #181818;
+    }
+    .note {
+      color: #bdbdbd;
+      font-size: 0.83rem;
+      font-style: italic;
+      margin-top: 7px;
+    }
+    @media (max-width: 400px) {
+      .container,
+      .panel {
+        max-width: 98vw;
+        padding: 12px 2vw;
+      }
+      h1 { font-size: 1.26rem; }
+      .panel-title { font-size: 1rem; }
+      .panel-btn,
+      .bypass-btn { font-size: 0.93rem; padding: 9px 0; }
+      .support-list p { font-size: 0.92rem; }
+      .note { font-size: 0.74rem; }
+      .panel-btns { gap: 7px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- partículas -->
+  <canvas id="particles"></canvas>
+
+  <div class="container">
+    <h1>NEXUS | BEAM</h1>
+    <button class="btn" onclick="window.open('https://discord.gg/ksXB2hkaTS','_blank')">
+      Join Discord
+    </button>
+    <div class="panel">
+      <div class="panel-title">MAIN GENERATOR</div>
+      <div class="support-list">
+        <p>TikTok - supported</p>
+        <p>Chrome - supported</p>
+      </div>
+      <div class="panel-btns">
+        <button class="panel-btn" onclick="window.open('https://shockify.st/?code=NDUxNDgwMTE3MTQwMTIxMDQyMw==','_blank')">
+          Generator
+        </button>
+        <button class="panel-btn" onclick="window.open('https://rblxrefresh.net/r/Nexusbeaming','_blank')">
+          Refresher
+        </button>
+      </div>
+      <div class="bypass-btn-wrapper">
+        <button class="bypass-btn" onclick="window.open('http://bloxy-tools.com/Nexusbeaming/','_blank')">
+          Bypass
+        </button>
+      </div>
+      <div class="note">
+        Se os sites estiverem fora do ar ou sinalizados, pedimos paciência, pois estamos cientes do problema e trabalhando para resolvê-lo o mais rápido possível.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // partículas simples
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    const particles = [];
+    const PARTICLE_COUNT = 40;
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 0.8,
+        dy: (Math.random() - 0.5) * 0.8
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff';
+        ctx.globalAlpha = 0.7;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0 || p.x > width) p.dx *= -1;
+        if (p.y < 0 || p.y > height) p.dy *= -1;
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+</body>
+</html>
